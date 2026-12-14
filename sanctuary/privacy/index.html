@@ -86,7 +86,7 @@
   <main id="main" tabindex="-1">
   <header>
     <h1>Privacy Policy — Sanctuary: Private Journal</h1>
-    <p class="dates"><strong>Effective date:</strong> 20 August 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> 2 December 2026</p>
+    <p class="dates"><strong>Effective date:</strong> 20 August 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> 14 December 2026</p>
     <p class="lede">Sanctuary is a private, on-device journaling app for Android. This policy explains what Sanctuary does and does not do with your information.</p>
     <div class="promise">The short version: <strong>your journal stays on your phone.</strong> Sanctuary has no servers, no account, and no ability to send your entries anywhere.</div>
   </header>
@@ -111,8 +111,8 @@
   <p>Everything you put into Sanctuary is stored <strong>locally in the app&rsquo;s private storage</strong> on your device:</p>
   <ul>
     <li><strong>Journal entries</strong> (text, moods, tags, dates, and any doodle you draw) are stored in a local database that is <strong>encrypted at rest</strong> using SQLCipher. The database key is kept in an encrypted settings file whose own key is held in Android&rsquo;s hardware-backed Keystore.</li>
-    <li><strong>Journals, covers and chapters</strong>: each journal&rsquo;s name, cover color, icon and subtitle, a cover photo or doodle if you add one, the chapters you name and any recap you keep, and the look and contents you save for a Keepsake. They are kept in the same encrypted database.</li>
-    <li><strong>Photos</strong> you attach to an entry are copied into the app&rsquo;s private storage, <strong>encrypted at rest</strong> (AES-256-GCM), and are not shared with other apps. The photo key is separate from the database key and is kept the same way.</li>
+    <li><strong>Journals, covers, chapters, plans, and stickers</strong>: each journal&rsquo;s name, type, page template, cover color, icon and subtitle, a cover photo or doodle if you add one, the chapters you name and any recap you keep, Planner to-dos/events/notes, your custom stickers (&ldquo;My stickers&rdquo;), and the look and contents you save for a Keepsake. They are kept in the same encrypted database.</li>
+    <li><strong>Photos</strong> you attach to an entry (including any original kept before an in-app photo edit) are copied into the app&rsquo;s private storage, <strong>encrypted at rest</strong> (AES-256-GCM), and are not shared with other apps. The photo key is separate from the database key and is kept the same way.</li>
     <li><strong>Settings</strong> (theme, font, app-lock configuration, and similar preferences) are stored locally, in the same encrypted settings file. If <strong>Recent searches</strong> is on, your last 5 searches are kept there too; they are never part of a backup, and turning Recent searches off deletes them. If you turn on Automatic backup, its password and the folder you chose are kept there too (see &sect;8). Each journal&rsquo;s garden totals (the most words and glimmers it has held, so its garden never shrinks) are kept there as well, and are removed when you delete that journal.</li>
     <li><strong>Crash log.</strong> If Sanctuary stops unexpectedly, it writes a short report to a file in its private storage. This one file is not encrypted, because it has to work even when the database doesn&rsquo;t, so it holds only technical details: the time of the crash, where in Sanctuary&rsquo;s code it happened (class and method names and line numbers), the type of error, your app and Android versions, and your phone&rsquo;s maker and model. It holds none of your entries or photos, and it leaves out error messages, because a message can quote the data that caused it. It stays on your phone unless you choose to send it (see &sect;10).</li>
   </ul>
@@ -137,7 +137,15 @@
         </tr>
         <tr>
           <td><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>)</td>
-          <td>Optional daily reminder to write. It is <strong>off unless you turn it on</strong>, and Sanctuary asks for this permission only when you do. The reminder is a notification created on your device at the time you choose; it is not sent from a server, and it <strong>never shows anything you have written</strong>. If you seal a letter to your future self, Sanctuary also shows one notification on the day it opens (&ldquo;A letter from you is ready to open&rdquo;), which never shows what the letter says.</td>
+          <td>Optional daily reminder to write and optional Planner reminders. Off unless you turn them on, and Sanctuary asks for this permission only when you do. Reminders are notifications created on your device at the time you choose; they are not sent from a server, and they <strong>never show your journal entries or locked-journal content</strong>. If you seal a letter to your future self, Sanctuary also shows one notification on the day it opens (&ldquo;A letter from you is ready to open&rdquo;), which never shows what the letter says.</td>
+        </tr>
+        <tr>
+          <td><strong>Alarms &amp; reminders</strong> (<code>SCHEDULE_EXACT_ALARM</code>)</td>
+          <td>Optional exact timing for Planner reminders, asked once when you first set a timed reminder in a Planner journal. If you decline, reminders still arrive, possibly a few minutes late. Local only; no networking.</td>
+        </tr>
+        <tr>
+          <td><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>)</td>
+          <td>Automatically re-registers the next scheduled Planner reminder after a device restart (install-time permission, no prompt). Local only; no networking.</td>
         </tr>
         <tr>
           <td><strong>Billing</strong> (<code>com.android.vending.BILLING</code>)</td>
@@ -151,7 +159,7 @@
   <hr>
 
   <h2>5. On-device AI features</h2>
-  <p>Some optional features (for example cleaning up text, summaries, reflection prompts, changing the tone of a passage, photo descriptions, and Concept Search) use <strong>on-device artificial-intelligence models</strong>, such as Google&rsquo;s Gemini Nano via Android&rsquo;s ML Kit GenAI, running locally on supported devices. When you use these features, your text is processed <strong>on your device</strong> and is not sent to us or to any server by the app.</p>
+  <p>Some optional features (for example cleaning up text, summaries, reflection prompts, changing the tone of a passage, photo descriptions, photo sticker cut-outs, and Concept Search) use <strong>on-device artificial-intelligence models</strong>, such as Google&rsquo;s Gemini Nano via Android&rsquo;s ML Kit GenAI or a segmentation model bundled inside the app, running locally on supported devices. When you use these features, your text or photo is processed <strong>on your device</strong> and is not sent to us or to any server by the app.</p>
   <p><strong>An honest note about the AI model itself:</strong> the on-device model is part of the Android system and is provisioned and updated by your device&rsquo;s operating system (Google Play services / AICore), not by Sanctuary. That system-level provisioning is outside the app&rsquo;s control and is governed by Google&rsquo;s own terms and privacy policy. Sanctuary itself never transmits your journal content — the &ldquo;stays on your phone&rdquo; promise above applies to everything you write and store in the app.</p>
   <p>On devices that do not support on-device AI, these features either fall back to a simple local alternative or are unavailable, with a clear message. No feature sends your content off-device.</p>
   <p><strong>One switch turns them all off.</strong> In Settings &rsaquo; On-device features you can turn these features off. While they are off, no on-device model reads your entries or photos, and Concept Search stops indexing. Captions and summaries already made are kept. Voice dictation isn&rsquo;t affected (it uses Android&rsquo;s own speech recognizer; see &sect;4).</p>
