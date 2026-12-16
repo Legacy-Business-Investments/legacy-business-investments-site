@@ -23,7 +23,8 @@
   }
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* Scroll padding keeps a focused link and its ring clear of the screen edge. */
+html { -webkit-text-size-adjust: 100%; scroll-padding-block: 1rem; }
 body {
   margin: 0;
   background: var(--bg);
