@@ -88,6 +88,69 @@ main p, ul.features { max-width: 44rem; }
 .social { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--control); color: var(--accent); }
 .social:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 
+/* A feature beside its screenshot; on phones the picture follows the words. */
+.feature { display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding: 2.5rem 0; border-top: 1px solid var(--border); }
+.feature h2 { margin-top: 0; }
+.feature img { width: 15rem; border-radius: var(--card); border: 1px solid var(--border); justify-self: center; }
+@media (min-width: 760px) {
+  .feature { grid-template-columns: 1fr 17rem; gap: 3rem; align-items: center; }
+  .feature:nth-of-type(even) { grid-template-columns: 17rem 1fr; }
+  .feature:nth-of-type(even) img { order: -1; }
+  .feature img { width: 17rem; }
+}
+
+/* Free and Pro, side by side */
+.compare { border: 1px solid var(--border); border-radius: var(--card); background: var(--surface); overflow: hidden; }
+.compare table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: .75rem 1.25rem; font-weight: 400; }
+.compare thead th { font-family: var(--display); font-weight: 600; font-size: 1.35rem; }
+.compare tbody th { font-weight: 600; width: 34%; }
+.compare tbody tr > * { border-top: 1px solid var(--border); }
+.compare td:first-of-type { width: 30%; }
+@media (max-width: 599px) {
+  .compare table { table-layout: fixed; }
+  .compare tbody th { width: 38%; }
+  .compare th, .compare td { padding: .6rem .35rem; font-size: 1rem; line-height: 1.4; overflow-wrap: break-word; }
+  .compare tr > :first-child { padding-left: .85rem; }
+  .compare thead th { font-size: 1.15rem; }
+  .compare thead th:first-child { width: 38%; }
+}
+
+/* Questions: one card with a hairline between them */
+.faq { border: 1px solid var(--border); border-radius: var(--card); background: var(--surface); overflow: hidden; }
+.faq details + details { border-top: 1px solid var(--border); }
+.faq summary { padding: .85rem 1.5rem; min-height: 48px; font-weight: 600; cursor: pointer; }
+.faq summary:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: var(--control); }
+.faq details > p { margin: 0; padding: 0 1.5rem 1rem; }
+
+ul.features { max-width: 44rem; }
+.lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 40rem; }
+.muted { color: var(--ink-soft); }
+
+.hero { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+@media (min-width: 760px) { .hero { grid-template-columns: 1.4fr 1fr; } }
+.hero-icon { width: 9rem; border-radius: 22%; border: 1px solid var(--border); justify-self: center; }
+
+.cards { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 700px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--card); padding: 1.5rem; }
+.card p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+
+.button {
+  display: inline-flex; align-items: center; min-height: 48px; background: var(--accent); color: var(--accent-ink);
+  text-decoration: none; font-weight: 600; padding: .6rem 1.5rem; border-radius: var(--control);
+}
+.button:hover { background: color-mix(in srgb, var(--accent) 92%, var(--accent-ink)); }
+.button:focus-visible { border-radius: var(--control); }
+.button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--outline); }
+.button.secondary:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.follow { display: flex; align-items: center; gap: .25rem; margin-top: 1rem; color: var(--ink-soft); font-size: .95rem; }
+.follow span { margin-right: .5rem; }
+.social { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--control); color: var(--accent); }
+.social:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
 .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
 @media (min-width: 760px) { .shots { grid-template-columns: repeat(3, 1fr); } }
 .shots img { border-radius: var(--card); border: 1px solid var(--border); }
